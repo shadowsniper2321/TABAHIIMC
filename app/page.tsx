@@ -24,11 +24,11 @@ const FULL_ADDRESS = SERVER_IP + ":" + SERVER_PORT;
 const DISCORD_URL = "https://discord.gg/YGx6kaxDgz";
 
 const colorThemes = [
-  { name: "Teal", accent: "#19e6bd", deep: "#00b995", rgb: "25,230,189" },
-  { name: "Purple", accent: "#b99aff", deep: "#865ce8", rgb: "185,154,255" },
-  { name: "Blue", accent: "#69baff", deep: "#3289df", rgb: "105,186,255" },
-  { name: "Rose", accent: "#ff83b5", deep: "#e34d8c", rgb: "255,131,181" },
-  { name: "Amber", accent: "#ffc66d", deep: "#df9632", rgb: "255,198,109" },
+  { name: "Teal", accent: "#19e6bd", deep: "#00b995", rgb: "25,230,189", bg: "#07110f", panel: "#0d1c19", panel2: "#122722", panel3: "#18352d", text: "#f2fffb", muted: "#9bb8ae", line: "rgba(104,230,199,.19)" },
+  { name: "Purple", accent: "#c2a0ff", deep: "#895be8", rgb: "194,160,255", bg: "#0d0916", panel: "#191226", panel2: "#241a35", panel3: "#302247", text: "#faf5ff", muted: "#b6a6c9", line: "rgba(194,160,255,.22)" },
+  { name: "Blue", accent: "#73c3ff", deep: "#328fe0", rgb: "115,195,255", bg: "#07111d", panel: "#0e1d2e", panel2: "#142a40", panel3: "#1b3854", text: "#f2f9ff", muted: "#9eb6ca", line: "rgba(115,195,255,.22)" },
+  { name: "Rose", accent: "#ff8dbb", deep: "#e34f8e", rgb: "255,141,187", bg: "#160a12", panel: "#24121d", panel2: "#321a29", panel3: "#432337", text: "#fff4f8", muted: "#c5a1b1", line: "rgba(255,141,187,.22)" },
+  { name: "Amber", accent: "#ffd078", deep: "#df9632", rgb: "255,208,120", bg: "#171006", panel: "#25190b", panel2: "#35240f", panel3: "#483116", text: "#fff9ed", muted: "#c5b08e", line: "rgba(255,208,120,.22)" },
 ];
 
 const ranks = [
@@ -67,6 +67,13 @@ export default function Home() {
     root.style.setProperty("--teal", selected.accent);
     root.style.setProperty("--teal2", selected.deep);
     root.style.setProperty("--teal-rgb", selected.rgb);
+    root.style.setProperty("--bg", selected.bg);
+    root.style.setProperty("--panel", selected.panel);
+    root.style.setProperty("--panel2", selected.panel2);
+    root.style.setProperty("--panel3", selected.panel3);
+    root.style.setProperty("--text", selected.text);
+    root.style.setProperty("--muted", selected.muted);
+    root.style.setProperty("--line", selected.line);
     try {
       window.localStorage.setItem("tabahimc-theme", selected.name);
     } catch {
