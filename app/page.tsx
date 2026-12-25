@@ -91,6 +91,11 @@ export default function Home() {
           <a href="#home" onClick={closeMenu}>Home</a>
           <a href="#features" onClick={closeMenu}>About</a>
           <a href="#community" onClick={closeMenu}>Community</a>
+          <a href="#leaderboard" onClick={closeMenu}>Leaderboard</a>
+          <a href="#staff" onClick={closeMenu}>Staff</a>
+          <a href="#news" onClick={closeMenu}>News</a>
+          <a href="#vote" onClick={closeMenu}>Vote</a>
+          <a href="#rules" onClick={closeMenu}>Rules & FAQ</a>
           <a href="#store" onClick={closeMenu}>Store</a>
           <a className="nav-discord" href={DISCORD_URL} target="_blank" rel="noreferrer" onClick={closeMenu}>
             <IconBrandDiscord size={17} /> Discord <IconArrowUpRight size={15} />
@@ -203,6 +208,111 @@ export default function Home() {
           ))}
         </div>
         <p className="store-footnote">All purchases are handled through an official Discord ticket. Please confirm rank details and payment instructions with staff before paying.</p>
+      </section>
+
+
+      <section className="network-sections section" id="leaderboard">
+        <div className="section-heading">
+          <span className="section-kicker">THE TOP PLAYERS</span>
+          <h2>LEAVE YOUR<br /><span>LEGACY.</span></h2>
+          <p>Compete, climb the rankings, and make your name known across TABAHIMC.</p>
+        </div>
+        <div className="info-panel leaderboard-panel">
+          <div className="panel-symbol"><IconUsers size={27} /></div>
+          <div>
+            <span className="mini-label">PLAYER LEADERBOARD</span>
+            <h3>RANKINGS ARE GETTING READY</h3>
+            <p>Live player rankings will appear here once the server leaderboard data source is connected. No placeholder scores or made-up player stats.</p>
+          </div>
+          <span className="coming-tag">COMING SOON</span>
+        </div>
+      </section>
+
+      <section className="network-sections section" id="staff">
+        <div className="section-heading">
+          <span className="section-kicker">THE PEOPLE BEHIND THE NETWORK</span>
+          <h2>MEET THE<br /><span>STAFF TEAM.</span></h2>
+          <p>Our team helps keep the community welcoming, fair, and running smoothly.</p>
+        </div>
+        <div className="staff-grid">
+          {[
+            { role: "OWNER", detail: "Network leadership" },
+            { role: "ADMIN", detail: "Server operations" },
+            { role: "MODERATOR", detail: "Player support and moderation" },
+            { role: "SUPPORT", detail: "Questions and tickets" },
+          ].map((member) => (
+            <article className="staff-card" key={member.role}>
+              <div className="staff-avatar"><IconShieldCheck size={30} /></div>
+              <span className="card-index">TABAHIMC TEAM</span>
+              <h3>{member.role}</h3>
+              <p>{member.detail}</p>
+              <span className="staff-pending">PROFILE COMING SOON</span>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="network-sections section" id="news">
+        <div className="store-heading">
+          <div><span className="section-kicker">WHAT'S HAPPENING</span><h2>NEWS &<br /><span>EVENTS.</span></h2></div>
+          <p>Keep an eye on this space for network updates, event announcements, and community news.</p>
+        </div>
+        <div className="news-grid">
+          <article className="news-card news-featured">
+            <span className="news-label">NETWORK UPDATES</span>
+            <h3>THE NEXT CHAPTER OF TABAHIMC</h3>
+            <p>Check our Discord for the latest confirmed server updates, maintenance notices, and announcements.</p>
+            <a href={DISCORD_URL} target="_blank" rel="noreferrer">VIEW ANNOUNCEMENTS <IconArrowUpRight size={15} /></a>
+          </article>
+          <article className="news-card">
+            <span className="news-label">COMMUNITY EVENTS</span>
+            <h3>EVENTS & TOURNAMENTS</h3>
+            <p>Event dates and details will be posted here after they are officially announced.</p>
+            <a href={DISCORD_URL} target="_blank" rel="noreferrer">CHECK DISCORD <IconArrowUpRight size={15} /></a>
+          </article>
+        </div>
+      </section>
+
+      <section className="network-sections section" id="vote">
+        <div className="vote-panel">
+          <div>
+            <span className="section-kicker">SUPPORT THE SERVER</span>
+            <h2>VOTE FOR<br /><span>TABAHIMC.</span></h2>
+            <p>Voting links will be added when the official server listing pages are ready. Follow Discord for the confirmed links and voting announcements.</p>
+            <a className="btn btn-primary" href={DISCORD_URL} target="_blank" rel="noreferrer">GET VOTING UPDATES <IconArrowUpRight size={17} /></a>
+          </div>
+          <div className="vote-mark"><IconBolt size={66} /></div>
+        </div>
+      </section>
+
+      <section className="network-sections section" id="rules">
+        <div className="section-heading">
+          <span className="section-kicker">PLAY FAIR. RESPECT EVERYONE.</span>
+          <h2>RULES &<br /><span>FAQ.</span></h2>
+          <p>A quick community guide. Check the official Discord rules for the complete, current server policy.</p>
+        </div>
+        <div className="faq-list">
+          <details className="faq-item">
+            <summary>Be respectful to other players <IconChevronDown size={18} /></summary>
+            <p>Harassment, hate speech, threats, and targeted abuse are not welcome. Treat players and staff respectfully.</p>
+          </details>
+          <details className="faq-item">
+            <summary>No cheating or unfair advantages <IconChevronDown size={18} /></summary>
+            <p>Do not use cheats, hacked clients, exploits, or other tools that create an unfair advantage. Follow the official server policy.</p>
+          </details>
+          <details className="faq-item">
+            <summary>How do I join the server? <IconChevronDown size={18} /></summary>
+            <p>Copy the server address from the Live Server Dashboard and use it in your Minecraft multiplayer server list. Check Discord for connection help.</p>
+          </details>
+          <details className="faq-item">
+            <summary>How do I get support or report an issue? <IconChevronDown size={18} /></summary>
+            <p>Join our Discord and create a support ticket with the details of your question or issue.</p>
+          </details>
+          <details className="faq-item">
+            <summary>How do rank purchases work? <IconChevronDown size={18} /></summary>
+            <p>Create a ticket in the official Discord and confirm the rank, price, and payment instructions with staff before making any payment.</p>
+          </details>
+        </div>
       </section>
 
       <section className="final-cta">
