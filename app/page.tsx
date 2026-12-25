@@ -295,17 +295,16 @@ export default function Home() {
         </div>
         <div className="staff-grid">
           {[
-            { role: "OWNER", detail: "Network leadership" },
-            { role: "ADMIN", detail: "Server operations" },
-            { role: "MODERATOR", detail: "Player support and moderation" },
-            { role: "SUPPORT", detail: "Questions and tickets" },
+            { role: "OWNER", name: "NOTSIDHUXDD" },
+            { role: "SR DEVELOPER", name: "CRAFTWOODS" },
+            { role: "HEAD ADMIN", name: "𝒶𝓎𝑒𝓈𝒽𝓊" },
           ].map((member) => (
             <article className="staff-card" key={member.role}>
               <div className="staff-avatar"><IconShieldCheck size={30} /></div>
               <span className="card-index">TABAHIMC TEAM</span>
               <h3>{member.role}</h3>
-              <p>{member.detail}</p>
-              <span className="staff-pending">PROFILE COMING SOON</span>
+              <p>{member.name}</p>
+              <span className="staff-pending">OFFICIAL STAFF</span>
             </article>
           ))}
         </div>
