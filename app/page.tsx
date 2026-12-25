@@ -33,14 +33,14 @@ const colorThemes = [
 ];
 
 const ranks = [
-  { name: "VIP", price: "₹99", tone: "mint", perks: "A great start to your journey" },
-  { name: "VIP+", price: "₹149", tone: "mint", perks: "More perks, more possibilities" },
-  { name: "MVP", price: "₹199", tone: "blue", perks: "Stand out in the community" },
-  { name: "MVP+", price: "₹299", tone: "blue", perks: "A bigger step forward" },
-  { name: "MVP++", price: "₹399", tone: "violet", perks: "Extra style and recognition" },
-  { name: "LEGEND", price: "₹599", tone: "gold", perks: "Make your presence legendary" },
-  { name: "GOD", price: "₹799", tone: "gold", perks: "For players who want more" },
-  { name: "CUSTOM", price: "₹999", tone: "custom", perks: "Ask our team about a custom rank" },
+  { name: "VIP", originalPrice: "₹99", price: "₹74", tone: "mint", perks: "A great start to your journey" },
+  { name: "VIP+", originalPrice: "₹149", price: "₹112", tone: "mint", perks: "More perks, more possibilities" },
+  { name: "MVP", originalPrice: "₹199", price: "₹149", tone: "blue", perks: "Stand out in the community" },
+  { name: "MVP+", originalPrice: "₹299", price: "₹224", tone: "blue", perks: "A bigger step forward" },
+  { name: "MVP++", originalPrice: "₹399", price: "₹299", tone: "violet", perks: "Extra style and recognition" },
+  { name: "LEGEND", originalPrice: "₹599", price: "₹449", tone: "gold", perks: "Make your presence legendary" },
+  { name: "GOD", originalPrice: "₹799", price: "₹599", tone: "gold", perks: "For players who want more" },
+  { name: "CUSTOM", originalPrice: "₹999", price: "₹749", tone: "custom", perks: "Ask our team about a custom rank" },
 ];
 
 export default function Home() {
@@ -134,7 +134,7 @@ export default function Home() {
     <main>
       <div className="announcement">
         <span className="announcement-dot" />
-        <span>THE NETWORK IS WAITING FOR YOU</span>
+        <span>CHRISTMAS SALE — GET 25% OFF ON ALL RANKS!</span>
         <a href={DISCORD_URL} target="_blank" rel="noreferrer">Join our Discord <IconArrowUpRight size={14} /></a>
       </div>
 
@@ -260,7 +260,7 @@ export default function Home() {
             <article className={`rank-card rank-${rank.tone}`} key={rank.name}>
               <div className="rank-top"><span>RANK 0{index + 1}</span><IconShoppingBag size={18} /></div>
               <h3>{rank.name}</h3>
-              <strong className="rank-price">{rank.price}</strong>
+              <div className="rank-pricing"><del className="rank-original-price">{rank.originalPrice}</del><strong className="rank-price">{rank.price}</strong><span className="rank-discount-tag">25% OFF</span></div>
               <p>{rank.perks}</p>
               <a href={DISCORD_URL} target="_blank" rel="noreferrer">CREATE TICKET <IconArrowUpRight size={15} /></a>
             </article>
