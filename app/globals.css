@@ -3,7 +3,7 @@
 @tailwind components;
 @tailwind utilities;
 
-:root{--bg:#070b0c;--panel:#0d1415;--panel2:#101a1b;--text:#f2f8f7;--muted:#8b9a98;--teal:#19e6bd;--teal2:#00b995;--line:rgba(151,201,190,.14)}
+:root{--bg:#070b0c;--panel:#0d1415;--panel2:#101a1b;--text:#f2f8f7;--muted:#8b9a98;--teal:#19e6bd;--teal2:#00b995;--teal-rgb:25,230,189;--line:rgba(151,201,190,.14)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:88px}
 body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',Arial,sans-serif;overflow-x:hidden}
