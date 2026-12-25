@@ -1,0 +1,226 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import {
+  IconArrowUpRight,
+  IconBrandDiscord,
+  IconCheck,
+  IconChevronDown,
+  IconCopy,
+  IconMenu2,
+  IconShieldCheck,
+  IconShoppingBag,
+  IconSwords,
+  IconX,
+  IconBolt,
+  IconUsers,
+  IconPick,
+} from "@tabler/icons-react";
+
+const SERVER_IP = "tabahiimc.rybernt.fun";
+const SERVER_PORT = "35577";
+const FULL_ADDRESS = SERVER_IP + ":" + SERVER_PORT;
+const DISCORD_URL = "https://discord.gg/YGx6kaxDgz";
+
+const ranks = [
+  { name: "VIP", price: "₹99", tone: "mint", perks: "A great start to your journey" },
+  { name: "VIP+", price: "₹149", tone: "mint", perks: "More perks, more possibilities" },
+  { name: "MVP", price: "₹199", tone: "blue", perks: "Stand out in the community" },
+  { name: "MVP+", price: "₹299", tone: "blue", perks: "A bigger step forward" },
+  { name: "MVP++", price: "₹399", tone: "violet", perks: "Extra style and recognition" },
+  { name: "LEGEND", price: "₹599", tone: "gold", perks: "Make your presence legendary" },
+  { name: "GOD", price: "₹799", tone: "gold", perks: "For players who want more" },
+  { name: "CUSTOM", price: "₹999", tone: "custom", perks: "Ask our team about a custom rank" },
+];
+
+export default function Home() {
+  const [copied, setCopied] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [server, setServer] = useState<{ online: boolean; players: string } | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    const loadStatus = async () => {
+      try {
+        const response = await fetch(`https://api.mcstatus.io/v2/status/java/${FULL_ADDRESS}`, { cache: "no-store" });
+        if (!response.ok) throw new Error("Status unavailable");
+        const data = await response.json();
+        if (active) {
+          setServer({
+            online: Boolean(data.online),
+            players: data.players ? `${data.players.online ?? 0}/${data.players.max ?? 0}` : "—",
+          });
+        }
+      } catch {
+        if (active) setServer({ online: false, players: "Unavailable" });
+      }
+    };
+    loadStatus();
+    const timer = window.setInterval(loadStatus, 60000);
+    return () => { active = false; window.clearInterval(timer); };
+  }, []);
+
+  const copyAddress = async () => {
+    try {
+      await navigator.clipboard.writeText(FULL_ADDRESS);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  const closeMenu = () => setMenuOpen(false);
+
+  return (
+    <main>
+      <div className="announcement">
+        <span className="announcement-dot" />
+        <span>THE NETWORK IS WAITING FOR YOU</span>
+        <a href={DISCORD_URL} target="_blank" rel="noreferrer">Join our Discord <IconArrowUpRight size={14} /></a>
+      </div>
+
+      <header className="site-header">
+        <a className="brand" href="#home" onClick={closeMenu} aria-label="TABAHIMC home">
+          <span className="brand-mark">T<span>.</span></span>
+          <span className="brand-name">TABAHI<span>MC</span><small>NETWORK</small></span>
+        </a>
+        <button className="mobile-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">
+          {menuOpen ? <IconX /> : <IconMenu2 />}
+        </button>
+        <nav className={menuOpen ? "nav-links nav-open" : "nav-links"}>
+          <a href="#home" onClick={closeMenu}>Home</a>
+          <a href="#features" onClick={closeMenu}>About</a>
+          <a href="#community" onClick={closeMenu}>Community</a>
+          <a href="#store" onClick={closeMenu}>Store</a>
+          <a className="nav-discord" href={DISCORD_URL} target="_blank" rel="noreferrer" onClick={closeMenu}>
+            <IconBrandDiscord size={17} /> Discord <IconArrowUpRight size={15} />
+          </a>
+        </nav>
+      </header>
+
+      <section className="hero" id="home">
+        <div className="hero-grid" />
+        <div className="hero-glow hero-glow-one" />
+        <div className="hero-glow hero-glow-two" />
+        <div className="hero-content">
+          <div className="eyebrow"><span className="eyebrow-line" /> MINECRAFT MULTIPLAYER NETWORK</div>
+          <h1>WELCOME TO<br /><span>TABAHIMC</span><i>.</i></h1>
+          <p className="hero-copy">Your world. Your allies. Your legacy.<br className="desktop-break" /> Join the network and make every moment count.</p>
+          <div className="hero-actions">
+            <a className="btn btn-primary" href="#join">PLAY NOW <IconArrowUpRight size={18} /></a>
+            <a className="btn btn-ghost" href={DISCORD_URL} target="_blank" rel="noreferrer"><IconBrandDiscord size={19} /> JOIN DISCORD</a>
+          </div>
+          <div className="hero-meta">
+            <span><IconShieldCheck size={16} /> JAVA + BEDROCK</span>
+            <span><IconBolt size={16} /> COMMUNITY DRIVEN</span>
+          </div>
+        </div>
+        <div className="hero-art" aria-hidden="true">
+          <div className="art-ring art-ring-one" />
+          <div className="art-ring art-ring-two" />
+          <div className="pixel-cube cube-large"><span /><span /><span /></div>
+          <div className="pixel-cube cube-small"><span /><span /><span /></div>
+          <div className="art-cross cross-one">✦</div>
+          <div className="art-cross cross-two">✧</div>
+          <div className="art-label"><span className="live-dot" /> BUILT FOR THE BRAVE</div>
+        </div>
+        <a className="scroll-hint" href="#features">SCROLL TO EXPLORE <IconChevronDown size={15} /></a>
+      </section>
+
+      <section className="status-wrap" id="join">
+        <div className="status-card">
+          <div className="status-left">
+            <div className="status-icon"><IconPick size={25} /></div>
+            <div><span className="mini-label">SERVER ADDRESS</span><strong>{FULL_ADDRESS}</strong></div>
+          </div>
+          <button className="copy-btn" onClick={copyAddress}>{copied ? <><IconCheck size={17} /> COPIED</> : <><IconCopy size={17} /> COPY IP</>}</button>
+          <div className="status-divider" />
+          <div className="status-right">
+            <span className={server?.online ? "status-indicator online" : "status-indicator"} />
+            <div><span className="mini-label">SERVER STATUS</span><strong>{server ? (server.online ? "ONLINE" : "OFFLINE") : "CHECKING..."}</strong></div>
+          </div>
+          <div className="players-count"><IconUsers size={18} /><strong>{server?.players ?? "—"}</strong><span>PLAYERS</span></div>
+        </div>
+        <p className="status-note">Java and Bedrock players are welcome. Use the address above to connect.</p>
+      </section>
+
+      <section className="features section" id="features">
+        <div className="section-heading">
+          <span className="section-kicker">WHY TABAHIMC</span>
+          <h2>MORE THAN JUST<br /><span>A SERVER.</span></h2>
+          <p>Find your people, build your story, and be part of a growing Minecraft community.</p>
+        </div>
+        <div className="feature-grid">
+          <article className="feature-card feature-card-main">
+            <div className="feature-icon"><IconSwords size={26} /></div>
+            <span className="card-index">01 / GAMEPLAY</span>
+            <h3>MAKE YOUR<br />MARK.</h3>
+            <p>Jump into the action, take on challenges, and create a story worth remembering.</p>
+            <span className="card-decoration">⚔</span>
+          </article>
+          <article className="feature-card">
+            <div className="feature-icon"><IconUsers size={26} /></div>
+            <span className="card-index">02 / COMMUNITY</span>
+            <h3>PLAY<br />TOGETHER.</h3>
+            <p>Meet new players, team up with friends, and grow with the TABAHIMC community.</p>
+            <span className="card-decoration">✦</span>
+          </article>
+          <article className="feature-card">
+            <div className="feature-icon"><IconBolt size={26} /></div>
+            <span className="card-index">03 / ADVENTURE</span>
+            <h3>YOUR NEXT<br />CHAPTER.</h3>
+            <p>There is always something new to explore. Your next adventure starts here.</p>
+            <span className="card-decoration">➜</span>
+          </article>
+        </div>
+      </section>
+
+      <section className="community-band" id="community">
+        <div className="community-pattern" />
+        <div className="community-content">
+          <span className="section-kicker">STAY CONNECTED</span>
+          <h2>THE COMMUNITY<br /><span>MAKES THE SERVER.</span></h2>
+          <p>Get updates, meet other players, ask for support, and create a ticket with our team.</p>
+          <a className="btn btn-primary" href={DISCORD_URL} target="_blank" rel="noreferrer"><IconBrandDiscord size={19} /> JOIN THE DISCORD <IconArrowUpRight size={17} /></a>
+        </div>
+        <div className="community-stamp"><IconBrandDiscord size={42} /><span>TABAHI<br />COMMUNITY</span></div>
+      </section>
+
+      <section className="store section" id="store">
+        <div className="store-heading">
+          <div><span className="section-kicker">SUPPORT THE NETWORK</span><h2>LEVEL UP<br /><span>YOUR JOURNEY.</span></h2></div>
+          <p>Want to support the server? Explore available ranks and contact our team to place an order.</p>
+        </div>
+        <div className="rank-grid">
+          {ranks.map((rank, index) => (
+            <article className={`rank-card rank-${rank.tone}`} key={rank.name}>
+              <div className="rank-top"><span>RANK 0{index + 1}</span><IconShoppingBag size={18} /></div>
+              <h3>{rank.name}</h3>
+              <strong className="rank-price">{rank.price}</strong>
+              <p>{rank.perks}</p>
+              <a href={DISCORD_URL} target="_blank" rel="noreferrer">CREATE TICKET <IconArrowUpRight size={15} /></a>
+            </article>
+          ))}
+        </div>
+        <p className="store-footnote">All purchases are handled through an official Discord ticket. Please confirm rank details and payment instructions with staff before paying.</p>
+      </section>
+
+      <section className="final-cta">
+        <div className="cta-glow" />
+        <span className="section-kicker">YOUR ADVENTURE STARTS HERE</span>
+        <h2>READY TO<br /><span>JOIN THE FIGHT?</span></h2>
+        <a className="btn btn-primary" href="#join">CONNECT TO TABAHIMC <IconArrowUpRight size={18} /></a>
+      </section>
+
+      <footer className="footer">
+        <a className="brand" href="#home">
+          <span className="brand-mark">T<span>.</span></span>
+          <span className="brand-name">TABAHI<span>MC</span><small>NETWORK</small></span>
+        </a>
+        <p>© {new Date().getFullYear()} TABAHIMC NETWORK. ALL RIGHTS RESERVED.</p>
+        <a href={DISCORD_URL} target="_blank" rel="noreferrer" aria-label="TABAHIMC Discord"><IconBrandDiscord size={21} /></a>
+      </footer>
+    </main>
+  );
+}
