@@ -426,3 +426,19 @@ html, body, main { background-color: var(--bg) !important; color: var(--text); }
 .brand-name > span { color: var(--teal) !important; }
 .brand-name small { color: var(--muted) !important; }
 .footer > a:last-child { color: var(--teal) !important; border-color: var(--line) !important; }
+
+/* Soft animated glow for official staff member names */
+.staff-card p {
+  color: var(--text) !important;
+  font-weight: 800;
+  letter-spacing: .5px;
+  text-shadow: 0 0 7px rgba(var(--teal-rgb),.55), 0 0 18px rgba(var(--teal-rgb),.32);
+  animation: staff-name-glow 2.4s ease-in-out infinite alternate;
+}
+@keyframes staff-name-glow {
+  from { text-shadow: 0 0 5px rgba(var(--teal-rgb),.35), 0 0 12px rgba(var(--teal-rgb),.2); }
+  to { text-shadow: 0 0 9px rgba(var(--teal-rgb),.75), 0 0 24px rgba(var(--teal-rgb),.45); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .staff-card p { animation: none; }
+}
