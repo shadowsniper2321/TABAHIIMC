@@ -15,12 +15,21 @@ import {
   IconX,
   IconBolt,
   IconUsers,
+  IconPalette,
 } from "@tabler/icons-react";
 
 const SERVER_IP = "tabahiimc.rybernt.fun";
 const SERVER_PORT = "35577";
 const FULL_ADDRESS = SERVER_IP + ":" + SERVER_PORT;
 const DISCORD_URL = "https://discord.gg/YGx6kaxDgz";
+
+const colorThemes = [
+  { name: "Teal", accent: "#19e6bd", deep: "#00b995" },
+  { name: "Purple", accent: "#b99aff", deep: "#865ce8" },
+  { name: "Blue", accent: "#69baff", deep: "#3289df" },
+  { name: "Rose", accent: "#ff83b5", deep: "#e34d8c" },
+  { name: "Amber", accent: "#ffc66d", deep: "#df9632" },
+];
 
 const ranks = [
   { name: "VIP", price: "₹99", tone: "mint", perks: "A great start to your journey" },
@@ -38,6 +47,10 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [server, setServer] = useState<{ online: boolean; players: string } | null>(null);
+  const [themeName, setThemeName] = useState("Teal");
+  const [themeOpen, setThemeOpen] = useState(false);
+
+  const selectedTheme = colorThemes.find((theme) => theme.name === themeName) ?? colorThemes[0];
 
   useEffect(() => {
     let active = true;
@@ -336,6 +349,26 @@ export default function Home() {
         <h2>READY TO<br /><span>JOIN THE FIGHT?</span></h2>
         <a className="btn btn-primary" href="#join">CONNECT TO TABAHIMC <IconArrowUpRight size={18} /></a>
       </section>
+
+      <div className={themeOpen ? "theme-dock theme-dock-open" : "theme-dock"}>
+        {themeOpen && (
+          <div className="theme-popover" id="theme-options">
+            <div className="theme-popover-heading"><span>COLOR THEME</span><button type="button" onClick={() => setThemeOpen(false)} aria-label="Close color settings"><IconX size={15} /></button></div>
+            <div className="theme-swatches">
+              {colorThemes.map((theme) => (
+                <button key={theme.name} type="button" className={themeName === theme.name ? "theme-swatch selected" : "theme-swatch"} onClick={() => setThemeName(theme.name)} aria-label={theme.name + " theme"} aria-pressed={themeName === theme.name} title={theme.name}>
+                  <span style={{ background: theme.accent }} />
+                  <small>{theme.name}</small>
+                  {themeName === theme.name && <IconCheck size={13} />}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+        <button className="theme-toggle" type="button" onClick={() => setThemeOpen(!themeOpen)} aria-expanded={themeOpen} aria-controls="theme-options" aria-label="Customize website colors">
+          <IconPalette size={18} /><span>COLORS</span>
+        </button>
+      </div>
 
       <footer className="footer">
         <a className="brand" href="#home">
