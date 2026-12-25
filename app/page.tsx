@@ -50,6 +50,30 @@ export default function Home() {
   const [themeName, setThemeName] = useState("Teal");
   const [themeOpen, setThemeOpen] = useState(false);
 
+  useEffect(() => {
+    try {
+      const savedTheme = window.localStorage.getItem("tabahimc-theme");
+      if (savedTheme && colorThemes.some((theme) => theme.name === savedTheme)) {
+        setThemeName(savedTheme);
+      }
+    } catch {
+      // Theme selection still works for this visit if storage is unavailable.
+    }
+  }, []);
+
+  useEffect(() => {
+    const selected = colorThemes.find((theme) => theme.name === themeName) ?? colorThemes[0];
+    const root = document.documentElement;
+    root.style.setProperty("--teal", selected.accent);
+    root.style.setProperty("--teal2", selected.deep);
+    root.style.setProperty("--teal-rgb", selected.rgb);
+    try {
+      window.localStorage.setItem("tabahimc-theme", selected.name);
+    } catch {
+      // Keep the selected colors active even if storage is unavailable.
+    }
+  }, [themeName]);
+
 
   useEffect(() => {
     let active = true;
