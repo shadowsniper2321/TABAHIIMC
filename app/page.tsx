@@ -28,6 +28,7 @@ const colorThemes = [
   { name: "Purple", accent: "#c2a0ff", deep: "#895be8", rgb: "194,160,255", bg: "#0d0916", panel: "#191226", panel2: "#241a35", panel3: "#302247", text: "#faf5ff", muted: "#b6a6c9", line: "rgba(194,160,255,.22)" },
   { name: "Blue", accent: "#73c3ff", deep: "#328fe0", rgb: "115,195,255", bg: "#07111d", panel: "#0e1d2e", panel2: "#142a40", panel3: "#1b3854", text: "#f2f9ff", muted: "#9eb6ca", line: "rgba(115,195,255,.22)" },
   { name: "Rose", accent: "#ff8dbb", deep: "#e34f8e", rgb: "255,141,187", bg: "#160a12", panel: "#24121d", panel2: "#321a29", panel3: "#432337", text: "#fff4f8", muted: "#c5a1b1", line: "rgba(255,141,187,.22)" },
+  { name: "Red", accent: "#ff4b5c", deep: "#c91835", rgb: "255,75,92", bg: "#16080b", panel: "#251015", panel2: "#35151e", panel3: "#481b27", text: "#fff4f5", muted: "#c7a1a6", line: "rgba(255,75,92,.24)" },
   { name: "Amber", accent: "#ffd078", deep: "#df9632", rgb: "255,208,120", bg: "#171006", panel: "#25190b", panel2: "#35240f", panel3: "#483116", text: "#fff9ed", muted: "#c5b08e", line: "rgba(255,208,120,.22)" },
 ];
 
