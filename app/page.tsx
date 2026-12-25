@@ -254,7 +254,7 @@ export default function Home() {
 
       <section className="network-sections section" id="news">
         <div className="store-heading">
-          <div><span className="section-kicker">WHAT'S HAPPENING</span><h2>NEWS &<br /><span>EVENTS.</span></h2></div>
+          <div><span className="section-kicker">WHAT&apos;S HAPPENING</span><h2>NEWS &<br /><span>EVENTS.</span></h2></div>
           <p>Keep an eye on this space for network updates, event announcements, and community news.</p>
         </div>
         <div className="news-grid">
