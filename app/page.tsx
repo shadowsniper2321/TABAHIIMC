@@ -295,7 +295,7 @@ export default function Home() {
         </div>
         <div className="staff-grid">
           {[
-            { role: "OWNER", name: "NOTSIDHUXDD" },
+            { role: "FOUNDER", name: "NOTSIDHUXDD" },
             { role: "SR DEVELOPER", name: "CRAFTWOODS" },
             { role: "HEAD ADMIN", name: "𝒶𝓎𝑒𝓈𝒽𝓊" },
           ].map((member) => (
