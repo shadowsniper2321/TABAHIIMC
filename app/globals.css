@@ -97,7 +97,7 @@ button{font:inherit}
 .feature-card h3{font-family:'Barlow Condensed',sans-serif;font-size:35px;line-height:.9;margin:13px 0}
 .feature-card p{font-size:11px;line-height:1.8;color:#8b9a95;max-width:260px}
 .card-decoration{position:absolute;right:15px;bottom:-26px;font-size:110px;color:rgba(25,230,189,.07);font-family:serif}
-.community-band{position:relative;overflow:hidden;background:linear-gradient(105deg,#0d2520,#0b1413 70%);border-top:1px solid rgba(25,230,189,.17);border-bottom:1px solid rgba(25,230,189,.17);padding:85px max(28px,calc((100vw - 1128px)/2)}
+.community-band{position:relative;overflow:hidden;background:linear-gradient(105deg,#0d2520,#0b1413 70%);border-top:1px solid rgba(25,230,189,.17);border-bottom:1px solid rgba(25,230,189,.17);padding:85px max(28px,calc((100vw - 1128px)/2))}
 .community-pattern{position:absolute;inset:0;background-image:linear-gradient(45deg,transparent 48%,rgba(25,230,189,.035) 49%,rgba(25,230,189,.035) 51%,transparent 52%);background-size:34px 34px;opacity:.65}
 .community-content{position:relative;z-index:1;max-width:570px}
 .community-content h2{font-size:clamp(48px,6vw,72px)}
