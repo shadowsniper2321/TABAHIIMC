@@ -412,3 +412,17 @@ html, body, main { background-color: var(--bg) !important; color: var(--text); }
 .theme-swatch.selected, .theme-swatch:hover { background: var(--accent-soft) !important; }
 ::selection { background: var(--teal) !important; color: var(--bg) !important; }
 ::-webkit-scrollbar-thumb { background: var(--teal2) !important; }
+
+
+/* Make the complete TABAHIMC logo follow the active colour palette */
+.brand-mark {
+  background: linear-gradient(145deg,var(--teal),var(--teal2)) !important;
+  color: var(--bg) !important;
+  box-shadow: 0 0 22px rgba(var(--teal-rgb),.28);
+  transition: background .25s ease,color .25s ease,box-shadow .25s ease;
+}
+.brand-mark span { color: var(--text) !important; }
+.brand-name, .brand-name > span { transition: color .25s ease; }
+.brand-name > span { color: var(--teal) !important; }
+.brand-name small { color: var(--muted) !important; }
+.footer > a:last-child { color: var(--teal) !important; border-color: var(--line) !important; }
