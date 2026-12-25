@@ -36,6 +36,7 @@ const ranks = [
 export default function Home() {
   const [copied, setCopied] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
   const [server, setServer] = useState<{ online: boolean; players: string } | null>(null);
 
   useEffect(() => {
@@ -59,6 +60,19 @@ export default function Home() {
     const timer = window.setInterval(loadStatus, 60000);
     return () => { active = false; window.clearInterval(timer); };
   }, []);
+
+  useEffect(() => {
+    const sectionIds = ["home", "features", "community", "leaderboard", "staff", "news", "vote", "rules", "store"];
+    const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) setActiveSection(visible.target.id);
+    }, { rootMargin: "-22% 0px -58% 0px", threshold: [0, 0.15, 0.35, 0.6] });
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  const navClass = (id: string) => activeSection === id ? "nav-bubble active" : "nav-bubble";
 
   const copyAddress = async () => {
     try {
@@ -89,15 +103,15 @@ export default function Home() {
           {menuOpen ? <IconX /> : <IconMenu2 />}
         </button>
         <nav className={menuOpen ? "nav-links nav-open" : "nav-links"}>
-          <a href="#home" onClick={closeMenu}>Home</a>
-          <a href="#features" onClick={closeMenu}>About</a>
-          <a href="#community" onClick={closeMenu}>Community</a>
-          <a href="#leaderboard" onClick={closeMenu}>Leaderboard</a>
-          <a href="#staff" onClick={closeMenu}>Staff</a>
-          <a href="#news" onClick={closeMenu}>News</a>
-          <a href="#vote" onClick={closeMenu}>Vote</a>
-          <a href="#rules" onClick={closeMenu}>Rules & FAQ</a>
-          <a href="#store" onClick={closeMenu}>Store</a>
+          <a className={navClass("home")} aria-current={activeSection === "home" ? "page" : undefined} href="#home" onClick={closeMenu}>Home</a>
+          <a className={navClass("features")} aria-current={activeSection === "features" ? "page" : undefined} href="#features" onClick={closeMenu}>About</a>
+          <a className={navClass("community")} aria-current={activeSection === "community" ? "page" : undefined} href="#community" onClick={closeMenu}>Community</a>
+          <a className={navClass("leaderboard")} aria-current={activeSection === "leaderboard" ? "page" : undefined} href="#leaderboard" onClick={closeMenu}>Leaderboard</a>
+          <a className={navClass("staff")} aria-current={activeSection === "staff" ? "page" : undefined} href="#staff" onClick={closeMenu}>Staff</a>
+          <a className={navClass("news")} aria-current={activeSection === "news" ? "page" : undefined} href="#news" onClick={closeMenu}>News</a>
+          <a className={navClass("vote")} aria-current={activeSection === "vote" ? "page" : undefined} href="#vote" onClick={closeMenu}>Vote</a>
+          <a className={navClass("rules")} aria-current={activeSection === "rules" ? "page" : undefined} href="#rules" onClick={closeMenu}>Rules & FAQ</a>
+          <a className={navClass("store")} aria-current={activeSection === "store" ? "page" : undefined} href="#store" onClick={closeMenu}>Store</a>
           <a className="nav-discord" href={DISCORD_URL} target="_blank" rel="noreferrer" onClick={closeMenu}>
             <IconBrandDiscord size={17} /> Discord <IconArrowUpRight size={15} />
           </a>
