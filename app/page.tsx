@@ -1,3 +1,4 @@
+// Build fix: ensure Vercel deploys the corrected main branch.
 "use client";
 
 import { useEffect, useState } from "react";
