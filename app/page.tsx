@@ -24,11 +24,11 @@ const FULL_ADDRESS = SERVER_IP + ":" + SERVER_PORT;
 const DISCORD_URL = "https://discord.gg/YGx6kaxDgz";
 
 const colorThemes = [
-  { name: "Teal", accent: "#19e6bd", deep: "#00b995" },
-  { name: "Purple", accent: "#b99aff", deep: "#865ce8" },
-  { name: "Blue", accent: "#69baff", deep: "#3289df" },
-  { name: "Rose", accent: "#ff83b5", deep: "#e34d8c" },
-  { name: "Amber", accent: "#ffc66d", deep: "#df9632" },
+  { name: "Teal", accent: "#19e6bd", deep: "#00b995", rgb: "25,230,189" },
+  { name: "Purple", accent: "#b99aff", deep: "#865ce8", rgb: "185,154,255" },
+  { name: "Blue", accent: "#69baff", deep: "#3289df", rgb: "105,186,255" },
+  { name: "Rose", accent: "#ff83b5", deep: "#e34d8c", rgb: "255,131,181" },
+  { name: "Amber", accent: "#ffc66d", deep: "#df9632", rgb: "255,198,109" },
 ];
 
 const ranks = [
