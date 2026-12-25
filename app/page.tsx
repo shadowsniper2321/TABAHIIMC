@@ -14,7 +14,6 @@ import {
   IconX,
   IconBolt,
   IconUsers,
-  IconPickaxe,
 } from "@tabler/icons-react";
 
 const SERVER_IP = "tabahiimc.rybernt.fun";
@@ -131,7 +130,7 @@ export default function Home() {
       <section className="status-wrap" id="join">
         <div className="status-card">
           <div className="status-left">
-            <div className="status-icon"><IconPickaxe size={25} /></div>
+            <div className="status-icon"><IconSwords size={25} /></div>
             <div><span className="mini-label">SERVER ADDRESS</span><strong>{FULL_ADDRESS}</strong></div>
           </div>
           <button className="copy-btn" onClick={copyAddress}>{copied ? <><IconCheck size={17} /> COPIED</> : <><IconCopy size={17} /> COPY IP</>}</button>
