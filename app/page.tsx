@@ -50,7 +50,6 @@ export default function Home() {
   const [themeName, setThemeName] = useState("Teal");
   const [themeOpen, setThemeOpen] = useState(false);
 
-  const selectedTheme = colorThemes.find((theme) => theme.name === themeName) ?? colorThemes[0];
 
   useEffect(() => {
     let active = true;
